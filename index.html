@@ -521,6 +521,30 @@
     .paper-figure { display: none; }
   }
 
+  /* ── Finishing touches ── */
+  body { position: relative; }
+  body::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 200;
+    background: linear-gradient(90deg, var(--blue) 0 82%, var(--coral) 82% 100%);
+  }
+  .profile-photo {
+    border-radius: 14px;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--blue) 0 72%, var(--coral) 72% 100%);
+    box-shadow: 0 12px 30px rgba(0, 38, 118, 0.18);
+  }
+  .profile-img { border-radius: 11px; box-shadow: none; }
+  .paper-card { position: relative; overflow: hidden; }
+  .paper-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--coral);
+    transform: scaleY(0); transform-origin: top; transition: transform 0.3s ease;
+  }
+  .paper-card:hover::before { transform: scaleY(1); }
+  .paper-card:hover {
+    transform: none; border-color: var(--border);
+    box-shadow: 0 8px 24px rgba(0, 38, 118, 0.08);
+  }
 </style>
 </head>
 <body>
