@@ -20,7 +20,7 @@
     --blue-light: #e8ecf4;
     --coral: #fdb515;
     --border: #e3e3e3;
-    --card-bg: #ffffff;
+    --card-bg: var(--bg);
   }
 
   body {
@@ -301,6 +301,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    mix-blend-mode: multiply;
   }
 
   .paper-body { min-width: 0; }
@@ -543,7 +544,7 @@
       <h2 id="working-papers">Working Papers</h2>
 
         <div class="paper-card">
-          <div class="paper-figure" style="background: #ffffff;">
+          <div class="paper-figure" style="background: transparent;">
             <img src="figure_ttt.png" alt="Map of tricycle collection routes flowing toward dumping sites in Accra, Ghana" style="object-fit: contain;">
           </div>
           <div class="paper-body">
@@ -559,7 +560,7 @@
         </div>
 
         <div class="paper-card">
-          <div class="paper-figure" style="background: #ffffff;">
+          <div class="paper-figure" style="background: transparent;">
             <img src="figure_solar.png" alt="Chart showing solar PV module cost falling from $100/W in 1975 to $0.25/W by 2024" style="object-fit: contain;">
           </div>
           <div class="paper-body">
@@ -579,7 +580,7 @@
         </div>
 
         <div class="paper-card">
-          <div class="paper-figure" style="background: #ffffff;">
+          <div class="paper-figure" style="background: transparent;">
             <img src="figure_paris.png" alt="Map of voter density per hexagon across Paris in 1871" style="object-fit: contain;">
           </div>
           <div class="paper-body">
