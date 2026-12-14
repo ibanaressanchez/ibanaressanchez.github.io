@@ -23,18 +23,6 @@
     --card-bg: #ffffff;
   }
 
-  [data-theme="dark"] {
-    --bg: #171b22;
-    --text: #dde3ed;
-    --text-secondary: #9aa4b5;
-    --text-muted: #6b7585;
-    --blue: #8aa8d8;
-    --blue-light: #1e2530;
-    --coral: #fdb515;
-    --border: #2a3040;
-    --card-bg: #1e2530;
-  }
-
   body {
     font-family: 'Geist', -apple-system, sans-serif;
     background: var(--bg);
@@ -68,13 +56,6 @@
     transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s,
                 color 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
   }
-  .theme-toggle {
-    transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
-                background 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-  }
-  .theme-toggle svg {
-    transition: stroke 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
-  }
 
   ::selection { background: var(--blue); color: var(--bg); }
 
@@ -86,24 +67,6 @@
     to   { opacity: 1; }
   }
 
-  @keyframes themeSpin {
-    0%   { transform: rotate(0deg)   scale(1); }
-    40%  { transform: rotate(200deg) scale(0.85); }
-    100% { transform: rotate(360deg) scale(1); }
-  }
-
-  .theme-toggle {
-    position: fixed; top: 24px; right: 24px;
-    width: 40px; height: 40px;
-    border: 1.5px solid var(--border);
-    border-radius: 50%;
-    background: var(--card-bg);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    z-index: 100; transition: all 0.2s;
-  }
-  .theme-toggle:hover { border-color: var(--blue); }
-  .theme-toggle svg { width: 17px; height: 17px; stroke: var(--text); fill: none; stroke-width: 1.5; }
 
   .container {
     max-width: 1220px;
@@ -261,9 +224,6 @@
   .phrase-highlight {
     background: linear-gradient(180deg, transparent 58%, rgba(253,181,21,0.35) 58%);
     padding: 0 1px;
-  }
-  [data-theme="dark"] .phrase-highlight {
-    background: linear-gradient(180deg, transparent 58%, rgba(253,181,21,0.22) 58%);
   }
 
   .berkeley-link {
@@ -514,7 +474,6 @@
     .sidebar { position: static; max-height: none; overflow: visible; }
     .profile-photo { margin-bottom: 24px; }
     .profile-img { width: 200px; height: 267px; }
-    .theme-toggle { top: 16px; right: 16px; }
     .main-nav { display: none; }
     .affiliation-wrap { display: block; }
     .paper-card { grid-template-columns: 1fr; }
@@ -543,11 +502,6 @@
 </style>
 </head>
 <body>
-  <button class="theme-toggle" onclick="toggleTheme()">
-    <svg viewBox="0 0 24 24" class="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-    <svg viewBox="0 0 24 24" class="sun" style="display:none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-  </button>
-
   <div class="container">
     <div class="sidebar">
       <div class="name">Ignacio Banares-Sanchez</div>
@@ -693,17 +647,6 @@
   </div>
 
   <script>
-    function toggleTheme() {
-      const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-      document.querySelector('.moon').style.display = t === 'dark' ? 'none' : 'block';
-      document.querySelector('.sun').style.display  = t === 'dark' ? 'block' : 'none';
-      const btn = document.querySelector('.theme-toggle');
-      btn.style.animation = 'none';
-      btn.offsetHeight; /* reflow */
-      btn.style.animation = 'themeSpin 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
-    }
-
     function showBW(el) {
       el.classList.add('bw');
       clearTimeout(el._bwTimer);
