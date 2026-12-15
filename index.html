@@ -20,7 +20,8 @@
     --blue-light: #e8ecf4;
     --coral: #fdb515;
     --border: #e3e3e3;
-    --card-bg: #e7edf2;
+    --card-bg: #ecf1f5;
+    --card-border: #cdd6de;
   }
 
   body {
@@ -266,7 +267,7 @@
     gap: 18px;
     margin-bottom: 10px;
     padding: 10px 16px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--card-border);
     border-radius: 6px;
     background: var(--card-bg);
     box-shadow: 0 1px 3px rgba(0,0,0,0.03);
@@ -506,7 +507,7 @@
   }
   .paper-card:hover::before { transform: scaleY(1); }
   .paper-card:hover {
-    transform: none; border-color: var(--border);
+    transform: none; border-color: var(--card-border);
     box-shadow: 0 8px 24px rgba(0, 38, 118, 0.08);
   }
 </style>
