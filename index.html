@@ -61,6 +61,17 @@
 
   ::selection { background: var(--blue); color: var(--bg); }
 
+  /* Thin slate strip pinned to the top edge. Safari 26 ignores theme-color
+     and tints its tab bar from fixed elements at the top of the page. */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: #3d4a5a;
+    z-index: 1000;
+  }
+
   body {
     animation: pageFade 0.8s ease forwards;
   }
