@@ -61,15 +61,14 @@
 
   ::selection { background: var(--blue); color: var(--bg); }
 
-  /* Thin slate strip pinned to the top edge. Safari 26 ignores theme-color
-     and tints its tab bar from fixed elements at the top of the page. */
+  /* Slate band across the top of the page. Safari 26 ignores theme-color
+     and tints its tab bar by sampling the colour at the top of the page,
+     so the band needs to be tall enough for Safari to pick it up. */
   body::before {
     content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 6px;
+    display: block;
+    height: 44px;
     background: #3d4a5a;
-    z-index: 1000;
   }
 
   body {
