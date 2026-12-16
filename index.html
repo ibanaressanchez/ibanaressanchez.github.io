@@ -61,17 +61,19 @@
 
   ::selection { background: var(--blue); color: var(--bg); }
 
-  /* Slate band across the top of the page. Safari 26 ignores theme-color
-     and tints its tab bar by sampling the colour at the top of the page,
-     so the band needs to be tall enough for Safari to pick it up. */
+  /* Thin slate strip pinned to the top edge, for Safari's tab bar tint. */
   body::before {
     content: '';
-    display: block;
-    height: 44px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 6px;
     background: #3d4a5a;
+    z-index: 1000;
   }
 
-  body {
+  /* Fade in the content only, so the top strip is solid from the first
+     frame (Safari samples the top colour as the page loads). */
+  body > * {
     animation: pageFade 0.8s ease forwards;
   }
   @keyframes pageFade {
